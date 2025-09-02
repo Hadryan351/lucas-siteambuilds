@@ -1,0 +1,309 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte seu PC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'pc_build/css/pc_build.css' %}">
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="{% url 'index' %}"><img src="{% static 'setup/icons/logo.png' %}" alt="AMBuilds" class="logo" /></a>
+        <strong>MONTE SEU PC</strong>
+        <div class="login_redirect">
+            <a href="#" class="right_icon"><i class="fas fa-user"></i></a>
+            <span><a href="{% url 'login' %}" class="right_text">Entre</a> ou<br><a href="{% url 'register' %}"
+                    class="right_text">Cadastre-se</a></span>
+        </div>
+    </header>
+    <nav class="nav_pecas">
+        <div class="scroll-horizontal">
+            <a href="#" class="peca_icon active" data-peca="processador"><i class="bi bi-cpu"></i><span>Processador</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="placa-mae"><i class="bi bi-motherboard"></i><span>Placa-mãe</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="memoria-ram"><i class="bi bi-memory"></i><span>Memória RAM</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="placa-video"><i class="bi bi-gpu-card"></i><span>Placa de Vídeo</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="hd-ssd"><i class="bi bi-hdd"></i><span>HD/SSD</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="fonte"><i class="bi bi-plug"></i><span>Fonte</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="gabinete"><i class="bi bi-pc"></i><span>Gabinete</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="cooler"><i class="bi bi-fan"></i><span>Cooler</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="monitor"><i class="bi bi-display"></i><span>Monitor</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="teclado"><i class="bi bi-keyboard"></i><span>Teclado</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="mouse"><i class="bi bi-mouse"></i><span>Mouse</span></a>
+            <span class="linha"></span>
+            <a href="#" class="peca_icon" data-peca="revisao"><i class="bi bi-gear"></i><span>Revisão</span></a>
+        </div>
+    </nav>
+
+    <main>
+        <div id="processador" class="peca_content" style="display:block;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/processador.png' %}" alt="Processador">
+                        <p><strong>O processador</strong> é como o cérebro do computador. Ele é quem pensa e toma decisões, dizendo para os outros componentes o que fazer. Toda vez que você abre um programa, joga, assiste a um vídeo ou digita algo, o processador é quem processa essas informações rapidamente para que tudo funcione direitinho. Quanto mais rápido o processador, mais rápido o computador consegue fazer as coisas.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Processadores" produtos=processadores scroll_id="scroll-processador" %}
+                </div>
+            </div>
+        </div>
+        <div id="placa-mae" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/placa-mae.png' %}" alt="Placa-mãe">
+                        <p><strong>A placa-mãe</strong> conecta todos os componentes do PC e permite a comunicação entre eles.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Placas-mãe" produtos=placas_mae scroll_id="scroll-placa-mae" %}
+                </div>
+            </div>
+        </div>
+        <div id="memoria-ram" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/memoria-ram.png' %}" alt="Memória RAM">
+                        <p><strong>A memória RAM</strong> armazena dados temporários para acesso rápido pelo processador.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Memória RAM" produtos=memoria_ram scroll_id="scroll-memoria_ram" %}
+                </div>
+            </div>
+        </div>
+        <div id="placa-video" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/placa-video.png' %}" alt="Placa de Vídeo">
+                        <p><strong>A placa de vídeo</strong> é responsável pelo processamento gráfico, essencial para jogos e edição de vídeo.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Placas de Vídeo" produtos=placas_de_video scroll_id="scroll-placa-video" %}
+                </div>
+            </div>
+        </div>
+        <div id="hd-ssd" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/hd-ssd.png' %}" alt="HD/SSD">
+                        <p><strong>HD/SSD</strong> são dispositivos de armazenamento de dados, onde ficam seus arquivos e o sistema operacional.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="HD/SSD" produtos=armazenamento scroll_id="scroll-hd-ssd" %}
+                </div>
+            </div>
+        </div>
+        <div id="fonte" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/fonte.png' %}" alt="Fonte">
+                        <p><strong>A fonte</strong> fornece energia elétrica para todos os componentes do computador.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Fontes" produtos=fontes_de_alimentacao scroll_id="scroll-fonte" %}
+                </div>
+            </div>
+        </div>
+        <div id="gabinete" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/gabinete.png' %}" alt="Gabinete">
+                        <p><strong>O gabinete</strong> abriga e protege todos os componentes internos do PC.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Gabinetes" produtos=gabinetes scroll_id="scroll-gabinete" %}
+                </div>
+            </div>
+        </div>
+        <div id="cooler" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/cooler.png' %}" alt="Cooler">
+                        <p><strong>O cooler</strong> ajuda a manter a temperatura dos componentes, evitando superaquecimento.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Coolers" produtos=coolers scroll_id="scroll-cooler" %}
+                </div>
+            </div>
+        </div>
+        <div id="monitor" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/monitor.png' %}" alt="Monitor">
+                        <p><strong>O monitor</strong> exibe as imagens e informações processadas pelo computador.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Monitores" produtos=monitores scroll_id="scroll-monitor" %}
+                </div>
+            </div>
+        </div>
+        <div id="teclado" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/teclado.png' %}" alt="Teclado">
+                        <p><strong>O teclado</strong> permite a digitação e o controle do computador.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Teclados" produtos=teclados scroll_id="scroll-teclado" %}
+                </div>
+            </div>
+        </div>
+        <div id="mouse" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/mouse.png' %}" alt="Mouse">
+                        <p><strong>O mouse</strong> é usado para navegar e interagir com o sistema operacional.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    {% include "pc_build/_produtos_pecas.html" with titulo="Mouses" produtos=mouses scroll_id="scroll-mouse" %}
+                </div>
+            </div>
+        </div>
+        <div id="revisao" class="peca_content" style="display:none;">
+            <div class="categoria-flex">
+                <div class="descricao-peca">
+                    <div class="descricao-padrao">
+                        <img src="{% static 'pc_build/img/revisao.png' %}" alt="Revisão">
+                        <p><strong>Revisão</strong> é o momento de conferir se todas as peças escolhidas são compatíveis e estão corretas.</p>
+                    </div>
+                    <div class="detalhe-produto" style="display:none;"></div>
+                </div>
+                <div class="produtos-peca">
+                    <p>Confira sua seleção e finalize sua montagem!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <img style="width: 100%; padding-top: 20px;" src="{% static 'home/img/Rectangle.png' %}" alt="">
+        <a href="#"><img style="width: 125px;" src="{% static 'setup/icons/logo.png' %}" alt="AMBuilds" /></a>
+        <div class="footer-text">
+            <img style="width: 40%;" src="{% static 'setup/icons/Flag_of_Brazil.svg' %}" alt="">
+            Brasil
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script>
+        document.querySelectorAll('.peca_icon').forEach(function(item) {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+        // Remove active de todos
+        document.querySelectorAll('.peca_icon').forEach(function(i) {
+            i.classList.remove('active');
+        });
+        // Adiciona active ao clicado
+        item.classList.add('active');
+        // Esconde todos os conteúdos
+        document.querySelectorAll('.peca_content').forEach(function(content) {
+            content.style.display = 'none';
+        });
+        // Mostra o conteúdo correspondente
+        var peca = item.getAttribute('data-peca');
+        document.getElementById(peca).style.display = 'block';
+
+        // Scroll suave para o item ativo
+        item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+});
+document.querySelectorAll('.produto').forEach(function(produtoEl) {
+    produtoEl.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // Descobre qual peça está visível
+        var pecaContent = produtoEl.closest('.peca_content');
+        var descricaoPadrao = pecaContent.querySelector('.descricao-padrao');
+        var detalheProduto = pecaContent.querySelector('.detalhe-produto');
+
+        // Pega dados do produto
+        var nome = produtoEl.querySelector('.nome-produto').innerText;
+        var preco = produtoEl.querySelector('.preco-desconto').innerText;
+        var lojaImg = produtoEl.querySelector('.loja-produto img') ? produtoEl.querySelector('.loja-produto img').outerHTML : '';
+        var imagem = produtoEl.querySelector('.image-produto').outerHTML;
+        var link = produtoEl.querySelector('.link-informacoes').getAttribute('href');
+
+        // Monta o HTML do detalhe
+        detalheProduto.innerHTML = `
+    <div class="produto detalhe-produto-card coluna">
+        <div class="img-container">
+            ${imagem}
+        </div>
+        <div class="info-produto">
+            <p class="nome-produto detalhe-nome-produto">${nome}</p>
+            <div class="precos">
+                <span class="preco-desconto">${preco}</span>
+            </div>
+            <a href="${link}" target="_blank" class="link-informacoes" style="margin-top:10px;">Ver informações</a>
+            <button class="btn-voltar" style="margin-top:18px;">Voltar</button>
+        </div>
+        <div class="loja-produto">
+            ${lojaImg}
+        </div>
+    </div>
+        `;
+
+        // Mostra detalhe, esconde descrição padrão
+        descricaoPadrao.style.display = 'none';
+        detalheProduto.style.display = 'block';
+
+        // Evento do botão voltar
+        detalheProduto.querySelector('.btn-voltar').onclick = function() {
+            detalheProduto.style.display = 'none';
+            descricaoPadrao.style.display = 'block';
+        };
+    });
+});
+</script>
+</body>
+
+</html>
